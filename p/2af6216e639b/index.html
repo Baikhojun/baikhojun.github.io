@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; frame-src blob:; child-src blob:; img-src data:; base-uri 'none'; form-action 'none'">
+<title>보호된 문서</title>
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif;background:#f3f4f6;color:#1f2430;display:flex;align-items:center;justify-content:center;padding:20px}
+.card{width:100%;max-width:380px;background:#fff;border:1px solid #d9dce3;border-radius:14px;padding:26px 22px;box-shadow:0 6px 24px rgba(0,0,0,.06)}
+h1{font-size:19px;margin:0 0 6px}p{font-size:14px;line-height:1.6;color:#555b6b;margin:0 0 16px}
+label{display:block;font-size:13px;color:#555b6b;margin-bottom:6px}
+input{width:100%;font-size:18px;padding:12px 12px;border:1px solid #c5c9d3;border-radius:10px;background:#fff;color:#1f2430}
+input:focus{outline:2px solid #2f6fed;outline-offset:1px}
+button{width:100%;margin-top:14px;font-size:16px;font-weight:600;padding:13px;border:0;border-radius:10px;background:#2f6fed;color:#fff;cursor:pointer}
+button:disabled{opacity:.6;cursor:default}
+#msg{min-height:20px;margin-top:12px;font-size:13.5px;color:#b3261e}
+#msg.info{color:#555b6b}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff}
+@media (prefers-color-scheme:dark){body{background:#15171c;color:#e6e9ef}.card{background:#1f2430;border-color:#343a48}p,label,#msg.info{color:#aab0bf}input{background:#15171c;color:#e6e9ef;border-color:#434a5a}}
+</style></head><body>
+<form class="card" id="f" autocomplete="off">
+<h1>보호된 문서</h1>
+<p>암호를 입력하면 이 기기에서만 문서가 풀립니다. 암호와 문서 내용은 서버로 전송되지 않습니다.</p>
+<label for="pw">암호</label>
+<input id="pw" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+<button id="go" type="submit">열기</button>
+<div id="msg" role="status" aria-live="polite"></div>
+</form>
+<script>
+(function(){
+  var f=document.getElementById('f'),pw=document.getElementById('pw'),go=document.getElementById('go'),msg=document.getElementById('msg');
+  function say(t,info){msg.textContent=t;msg.className=info?'info':'';}
+  var m=/[#&]k=([A-Za-z0-9_-]+)/.exec(location.hash||'');
+  var linkKey=m?m[1]:'';
+  if(!linkKey){say('주소가 완전하지 않습니다. 받은 링크 전체(# 뒤 부분 포함)로 다시 열어 주세요.');go.disabled=true;pw.disabled=true;return;}
+  if(!(window.crypto&&crypto.subtle)){say('이 브라우저에서는 열 수 없습니다. 최신 Chrome, Safari, Edge 를 사용해 주세요.');go.disabled=true;return;}
+  var dataP=null;
+  function getData(){if(!dataP){dataP=fetch('data.bin',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('load');return r.arrayBuffer();});}return dataP;}
+  getData().catch(function(){dataP=null;});
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    go.disabled=true;say('여는 중입니다…',true);
+    var enc=new TextEncoder();
+    getData().then(function(buf){
+      var b=new Uint8Array(buf);
+      if(b.length<52||b[0]!==72||b[1]!==86||b[2]!==49)throw new Error('format');
+      var iter=new DataView(buf).getUint32(3);
+      var salt=b.slice(7,23),iv=b.slice(23,35),ct=b.slice(35);
+      return crypto.subtle.importKey('raw',enc.encode(pw.value+'\n'+linkKey),'PBKDF2',false,['deriveKey']).then(function(k){
+        return crypto.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:iter,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt']);
+      }).then(function(key){return crypto.subtle.decrypt({name:'AES-GCM',iv:iv},key,ct);});
+    }).then(function(plain){
+      var url=URL.createObjectURL(new Blob([plain],{type:'text/html;charset=utf-8'}));
+      var fr=document.createElement('iframe');
+      fr.setAttribute('title','문서');
+      fr.src=url;
+      document.body.style.padding='0';
+      f.remove();
+      document.body.appendChild(fr);
+      document.title='문서';
+    }).catch(function(err){
+      go.disabled=false;
+      if(err&&err.message==='load'){dataP=null;say('문서를 불러오지 못했습니다. 연결을 확인하고 다시 시도해 주세요.');}
+      else{say('암호 또는 링크가 맞지 않습니다.');pw.select();}
+    });
+  });
+  pw.focus();
+})();
+</script>
+</body></html>
