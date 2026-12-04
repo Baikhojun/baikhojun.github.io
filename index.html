@@ -1,18 +1,22 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-theme="classic">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>unfade — 실용적인 데이터 도구</title>
-  <meta name="description" content="비교하고, 판단하고, 기록하는 작고 선명한 UNFADE 도구 모음.">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>unfade — 결정을 위한 작은 작업실</title>
+  <meta name="description" content="주거, 살림, 정보, 개인 기록까지. 결정의 순간에 필요한 비교와 근거를 한 화면에 담아 온 UNFADE의 작업물을 모았습니다.">
+  <script>try{var t=localStorage.getItem('unfade-home-theme');if(t==='mist'||t==='arch'||t==='classic')document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Funnel+Display:wght@500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css">
   <link rel="stylesheet" href="css/unfade-shell.css">
-  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/home.css?v=20261204">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <script defer src="js/unfade-shell.js" data-unfade-root=""></script>
+  <script defer src="js/unfade-shell.js?v=20261204" data-unfade-root=""></script>
+  <script defer src="js/home.js?v=20261204"></script>
 </head>
 <body>
   <div id="unfade-site-chrome">
@@ -20,47 +24,186 @@
       <div class="sitebar">
         <button class="menu-toggle" type="button" aria-label="프로젝트 메뉴 열기" aria-expanded="false"><span class="menu-icon" aria-hidden="true"></span><span>MENU</span></button>
         <a class="wordmark" href="/">unfade</a>
-        <div class="header-meta">TOOLS <strong>LIGHT MODE</strong></div>
+        <div class="header-meta">TOOLS</div>
       </div>
     </header>
     <div class="menu-scrim" aria-hidden="true"></div>
     <aside class="side-menu" aria-label="프로젝트 메뉴">
       <div class="side-menu__top"><a class="wordmark" href="/">unfade</a><button class="side-menu__close" type="button" aria-label="메뉴 닫기">×</button></div>
-      <nav>
-        <a href="/">홈</a><a href="/house/">신혼 내집 가이드</a><a href="/cukoo/">쿠쿠 해독기</a><a href="/tv/">TV 해독기</a><a href="/lk1800/">매트리스 비교</a><a href="/running/">여성 러닝화 비교</a><a href="/brita/">브리타 정수기 비교</a><a href="/polo/">Polo 보관함</a>
-      </nav>
+      <nav></nav>
     </aside>
   </div>
 
+  <div class="home-bg" aria-hidden="true"><span class="orb orb--a"></span><span class="orb orb--b"></span><span class="orb orb--c"></span></div>
+
   <main class="page-shell">
-    <section class="cover-hero" aria-labelledby="home-title">
-      <div class="cover-copy">
-        <div class="eyebrow">UNFADE / PRACTICAL TOOLS</div>
-        <h1 class="cover-title" id="home-title">판단을 선명하게 만드는<br>작은 도구들.</h1>
-        <p class="cover-summary">주거, 생활가전, 러닝화처럼 결정 전에 비교와 근거가 필요한 순간을 위한 브라우저 도구입니다. 데이터와 판단 기준을 한 화면에 남깁니다.</p>
-        <div class="cover-meta"><span class="cover-meta__tag">DATA TOOLS · PRIVATE ARCHIVE</span><a class="cover-meta__link" href="#projects">EXPLORE PROJECTS</a></div>
+    <!-- 첫 화면 -->
+    <section class="hero" aria-labelledby="home-title">
+      <div class="hero__copy">
+        <p class="eyebrow">UNFADE · 결정을 위한 작은 작업실</p>
+        <h1 class="hero__title" id="home-title">흐려지기 쉬운 판단을,<br>오래 선명하게.</h1>
+        <p class="hero__lead">집을 고르는 일부터 밥솥 하나를 들이는 일까지. 결정의 순간마다 필요한 비교와 근거를 한 화면에 정갈하게 담아 왔습니다. 지금까지의 작업을 이곳에 모두 펼쳐 둡니다.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#works">작업물 둘러보기</a>
+          <a class="btn btn--ghost" href="#timeline">걸어온 기록</a>
+        </div>
+
+        <div class="theme-lab" role="group" aria-labelledby="theme-lab-title">
+          <span class="theme-lab__title" id="theme-lab-title">테마 실험실</span>
+          <div class="theme-lab__options">
+            <button type="button" data-theme-choice="classic" aria-pressed="true"><i class="sw sw--classic" aria-hidden="true"></i>기본</button>
+            <button type="button" data-theme-choice="mist" aria-pressed="false"><i class="sw sw--mist" aria-hidden="true"></i>안개 정원</button>
+            <button type="button" data-theme-choice="arch" aria-pressed="false"><i class="sw sw--arch" aria-hidden="true"></i>아치 포스터</button>
+          </div>
+        </div>
       </div>
-      <div class="cover-art" aria-hidden="true"><div class="cover-art__disc"></div><div class="cover-art__ring"></div><div class="cover-art__type">UN<br>FADE</div></div>
+
+      <div class="hero__art" aria-hidden="true">
+        <!-- 기본 -->
+        <div class="art art--classic"><div class="art-disc"></div><div class="art-ring"></div><div class="art-type">UN<br>FADE</div></div>
+        <!-- 안개 정원 -->
+        <div class="art art--mist">
+          <div class="mist-stack"><span class="tile tile--1"></span><span class="tile tile--2"></span><span class="tile tile--3"></span></div>
+          <div class="mist-chips"><span>주거</span><span>살림</span><span>정보</span><span>개인 공간</span></div>
+          <div class="mist-pill"><span>열어 보기</span><b>✦</b></div>
+          <div class="mist-stats"><span>♥ 12</span><span>◐ 4</span><span>✎ 13</span></div>
+        </div>
+        <!-- 아치 포스터 -->
+        <div class="art art--arch"><span class="arch-sun"></span><span class="arch-moon"></span><svg class="arch-svg" viewBox="0 0 400 420" preserveAspectRatio="xMidYMax meet"></svg></div>
+      </div>
     </section>
 
-    <section aria-labelledby="projects" id="projects">
-      <div class="section-intro"><div class="eyebrow">PROJECT INDEX</div><h2>도구를 고르고 바로 시작하세요.</h2></div>
-      <div class="explainer-grid">
-        <a class="explainer-card" href="house/"><div class="explainer-card__body"><span class="explainer-card__index">01 / HOME</span><h2>신혼부부 내집마련의 정석</h2><p>서울·경기 기준의 내집 마련 선택지를 조건과 순서로 정리한 가이드입니다.</p><small>OPEN GUIDE →</small></div></a>
-        <a class="explainer-card" href="cukoo/"><div class="explainer-card__body"><span class="explainer-card__index">02 / RICE COOKER</span><h2>쿠쿠 모델코드 해독기</h2><p>모델명과 제시가를 기준으로 스펙, 기준 가격, 대안을 함께 비교합니다.</p><small>OPEN DECODER →</small></div></a>
-        <a class="explainer-card" href="tv/"><div class="explainer-card__body"><span class="explainer-card__index">03 / TV</span><h2>대형 TV 해독기</h2><p>대형 TV의 모델코드와 가격 조건을 비교해 선택 근거를 빠르게 확인합니다.</p><small>OPEN DECODER →</small></div></a>
-        <a class="explainer-card" href="lk1800/"><div class="explainer-card__body"><span class="explainer-card__index">04 / SLEEP</span><h2>LK1800 매트리스 비교</h2><p>브랜드리스와 베스트슬립 제품의 사양과 가격 조건을 한 화면에서 봅니다.</p><small>OPEN COMPARISON →</small></div></a>
-        <a class="explainer-card" href="running/"><div class="explainer-card__body"><span class="explainer-card__index">05 / FIRST 3K WOMEN</span><h2>여성 초보 러닝화 비교</h2><p>처음 3km를 위한 여성용 러닝화. 내 사이즈의 가격과 전문 리뷰 점수, 실제 사진을 나란히 비교합니다.</p><small>FIND YOUR PAIR →</small></div></a>
-        <a class="explainer-card" href="polo/"><div class="explainer-card__body"><span class="explainer-card__index">06 / POLO ARCHIVE</span><h2>Polo 개인 보관함</h2><p>남성 상의 가격·L 사이즈 확인 기록과 사이즈표를 한곳에서 봅니다. 개인 비밀번호로 접속합니다.</p><small>OPEN PRIVATE ARCHIVE →</small></div></a>
-        <a class="explainer-card" href="brita/"><div class="explainer-card__body"><span class="explainer-card__index">07 / WATER FILTER</span><h2>브리타 정수기 비교</h2><p>한국 수돗물 기준으로 브리타 본체 7종·필터 2종의 가격과 효과를 비교합니다. 수질 박사 관점 42개 항목 검토를 함께 봅니다.</p><small>OPEN COMPARISON →</small></div></a>
-      </div>
+    <!-- 요약 수치 -->
+    <section class="figures" aria-label="한눈에 보기">
+      <div><b data-count="works">12</b><span>모아 둔 작업물</span></div>
+      <div><b data-count="public">8</b><span>누구나 여는 도구</span></div>
+      <div><b data-count="private">4</b><span>열쇠가 필요한 공간</span></div>
+      <div><b>2026.09</b><span>첫 기록</span></div>
     </section>
 
-    <section class="start-band" aria-labelledby="start-title">
-      <div class="start-band__title"><div class="eyebrow">START HERE</div><h2 id="start-title">직접 비교하고,<br>근거를 남기세요.</h2></div>
-      <div class="start-list"><a href="house/"><small>GUIDE</small><b>내집 마련의 시작점 찾기</b><span>→</span></a><a href="cukoo/"><small>DECODER</small><b>쿠쿠 밥솥 모델코드 읽기</b><span>→</span></a><a href="tv/"><small>DECODER</small><b>대형 TV 조건 비교하기</b><span>→</span></a><a href="lk1800/"><small>COMPARE</small><b>매트리스 사양·가격 한눈에 보기</b><span>→</span></a><a href="running/"><small>RUNNING</small><b>내 발과 예산에 맞는 첫 러닝화 찾기</b><span>→</span></a><a href="brita/"><small>WATER</small><b>신혼부부 브리타 정수기 고르기</b><span>→</span></a></div>
+    <!-- 작업물 -->
+    <section class="works" id="works" aria-labelledby="works-title">
+      <div class="section-head">
+        <p class="eyebrow">SANDBOX · 작업물 전시</p>
+        <h2 id="works-title">고르고, 견주고, 남겨 둔 것들.</h2>
+        <p class="section-head__lead">분류를 눌러 원하는 갈래만 모아 보실 수 있습니다. 자물쇠가 붙은 공간은 따로 받으신 열쇠로 들어갑니다.</p>
+      </div>
+
+      <div class="filters" role="group" aria-label="분류">
+        <button type="button" data-filter="all" aria-pressed="true">전체 <small>12</small></button>
+        <button type="button" data-filter="home" aria-pressed="false">주거 <small>2</small></button>
+        <button type="button" data-filter="living" aria-pressed="false">살림·쇼핑 <small>5</small></button>
+        <button type="button" data-filter="info" aria-pressed="false">정보 <small>1</small></button>
+        <button type="button" data-filter="private" aria-pressed="false">개인 공간 <small>4</small></button>
+      </div>
+
+      <ol class="cards">
+        <li class="card" data-cat="home"><a href="house/">
+          <span class="card__no">01</span><span class="card__cat">주거</span>
+          <h3>신혼부부 내집마련의 정석</h3>
+          <p>서울·경기에서 첫 집에 이르는 길을 조건과 순서로 엮었습니다. 지금 선 자리에서 내디딜 다음 한 걸음을 고릅니다.</p>
+          <span class="card__foot"><em>안내서 · PC·모바일</em><span class="card__go">열기 →</span></span>
+        </a></li>
+        <li class="card" data-cat="home"><a href="house-class/">
+          <span class="card__no">02</span><span class="card__cat">주거</span>
+          <h3>두 사람의 내집마련 지도</h3>
+          <p>3기 신도시의 거주 요건과 청약 자격, 공고 시점의 확률, 자금 계획까지 한 흐름으로 읽어 내는 맞춤 강의입니다.</p>
+          <span class="card__foot"><em>맞춤 강의 · 지도</em><span class="card__go">열기 →</span></span>
+        </a></li>
+        <li class="card" data-cat="living"><a href="cukoo/">
+          <span class="card__no">03</span><span class="card__cat">살림·쇼핑</span>
+          <h3>쿠쿠 모델코드 해독기</h3>
+          <p>모델명 한 줄에 담긴 사양을 풀어내고, 제시된 가격이 합당한지 기준가와 대안으로 차분히 가늠합니다.</p>
+          <span class="card__foot"><em>해독기 · PC·모바일</em><span class="card__go">열기 →</span></span>
+        </a></li>
+        <li class="card" data-cat="living"><a href="tv/">
+          <span class="card__no">04</span><span class="card__cat">살림·쇼핑</span>
+          <h3>대형 TV 해독기</h3>
+          <p>대형 TV의 모델코드를 읽어 패널과 세대를 가려내고, 가격 조건을 나란히 놓아 선택의 근거를 세웁니다.</p>
+          <span class="card__foot"><em>해독기 · PC·모바일</em><span class="card__go">열기 →</span></span>
+        </a></li>
+        <li class="card" data-cat="living"><a href="lk1800/">
+          <span class="card__no">05</span><span class="card__cat">살림·쇼핑</span>
+          <h3>LK1800 매트리스 비교</h3>
+          <p>브랜드리스와 베스트슬립, 두 매트리스의 사양과 가격을 한 장 위에 정갈하게 올려 두었습니다.</p>
+          <span class="card__foot"><em>비교표</em><span class="card__go">열기 →</span></span>
+        </a></li>
+        <li class="card" data-cat="living"><a href="running/">
+          <span class="card__no">06</span><span class="card__cat">살림·쇼핑</span>
+          <h3>여성 초보 러닝화 비교</h3>
+          <p>처음 3km를 함께할 한 켤레를 위해, 내 사이즈의 가격과 전문 리뷰 점수, 실물 사진을 나란히 보여 드립니다.</p>
+          <span class="card__foot"><em>비교표 · 사진</em><span class="card__go">열기 →</span></span>
+        </a></li>
+        <li class="card" data-cat="living"><a href="brita/">
+          <span class="card__no">07</span><span class="card__cat">살림·쇼핑</span>
+          <h3>브리타 정수기 비교</h3>
+          <p>한국 수돗물을 기준으로 본체 7종과 필터 2종을 견주고, 수질 관점의 42개 항목 검토를 곁들였습니다.</p>
+          <span class="card__foot"><em>비교표 · PC·모바일</em><span class="card__go">열기 →</span></span>
+        </a></li>
+        <li class="card" data-cat="info"><a href="ai-trend/">
+          <span class="card__no">08</span><span class="card__cat">정보</span>
+          <h3>AI 트렌드 브리핑</h3>
+          <p>AI가 낯선 분을 위해 세계의 새 기술 소식과 토목설계 특집을 호(號)마다 엮어 둔 읽을거리 서고입니다.</p>
+          <span class="card__foot"><em>정기 브리핑 · 아카이브</em><span class="card__go">열기 →</span></span>
+        </a></li>
+        <li class="card card--private" data-cat="private"><a href="polo/">
+          <span class="card__no">09</span><span class="card__cat">개인 공간</span>
+          <h3>Polo 보관함</h3>
+          <p>남성 상의의 가격과 L 사이즈 재고, 매일의 확인 기록을 한곳에 모아 둔 개인 보관함입니다.</p>
+          <span class="card__foot"><em>🔒 비밀번호</em><span class="card__go">들어가기 →</span></span>
+        </a></li>
+        <li class="card card--private" data-cat="private"><a href="plan/">
+          <span class="card__no">10</span><span class="card__cat">개인 공간</span>
+          <h3>우리 부부 일정표</h3>
+          <p>두 사람의 교대 근무와 약속을 한 달력에 겹쳐 보며, 계절마다 옷을 갈아입는 일정표입니다.</p>
+          <span class="card__foot"><em>🔒 비밀번호</em><span class="card__go">들어가기 →</span></span>
+        </a></li>
+        <li class="card card--private" data-cat="private"><a href="duty/">
+          <span class="card__no">11</span><span class="card__cat">개인 공간</span>
+          <h3>근무표</h3>
+          <p>3교대 부서의 한 달 근무를 편성하고, 구성원 각자가 자기 순서를 확인하는 화면입니다.</p>
+          <span class="card__foot"><em>🔒 사번 확인</em><span class="card__go">들어가기 →</span></span>
+        </a></li>
+        <li class="card card--private" data-cat="private"><a href="survey/">
+          <span class="card__no">12</span><span class="card__cat">개인 공간</span>
+          <h3>설문 답변 도우미</h3>
+          <p>초대받은 분만 들어와 휴대폰으로 답을 고르고 다듬어 남기는, 조용한 설문 공간입니다.</p>
+          <span class="card__foot"><em>🔒 초대 링크</em><span class="card__go">들어가기 →</span></span>
+        </a></li>
+      </ol>
+    </section>
+
+    <!-- 걸어온 기록 -->
+    <section class="timeline" id="timeline" aria-labelledby="timeline-title">
+      <div class="section-head">
+        <p class="eyebrow">ARCHIVE · 걸어온 기록</p>
+        <h2 id="timeline-title">한 걸음씩 쌓아 온 시간.</h2>
+      </div>
+      <ol class="tl">
+        <li><time datetime="2026-09-16">2026.09.16</time><b>대형 TV 해독기 공개</b><span>쿠쿠 해독기 자료를 함께 새로 고쳤습니다.</span></li>
+        <li><time datetime="2026-10-12">2026.10.12</time><b>신혼부부 내집마련의 정석</b><span>도메인 전체에 unfade 아이콘을 입혔습니다.</span></li>
+        <li><time datetime="2026-10-14">2026.10.14</time><b>AI 트렌드 브리핑 제1호</b><span>사이트 전체의 화면과 문장을 다섯 차례 다듬었습니다.</span></li>
+        <li><time datetime="2026-10-20">2026.10.20</time><b>여성 초보 러닝화 비교</b><span>휴대폰에서 먼저 편하도록 꾸몄습니다.</span></li>
+        <li><time datetime="2026-10-22">2026.10.22</time><b>우리 부부 일정표</b><span>교대 근무와 계절 테마를 담았습니다.</span></li>
+        <li><time datetime="2026-10-23">2026.10.23</time><b>Polo 보관함 연결</b><span>매일 아침 가격과 재고를 확인합니다.</span></li>
+        <li><time datetime="2026-10-26">2026.10.26</time><b>브리타 정수기 비교</b><span>수질 관점 42개 항목 검토를 곁들였습니다.</span></li>
+        <li><time datetime="2026-10-27">2026.10.27</time><b>내집마련의 정석, 앱 화면으로</b><span>한 번에 한 장씩 넘겨 보는 방식으로 바꾸었습니다.</span></li>
+        <li><time datetime="2026-11-17">2026.11.17</time><b>설문 답변 도우미</b><span>초대 링크로만 열리는 설문을 열었습니다.</span></li>
+        <li><time datetime="2026-11-18">2026.11.18</time><b>근무표</b><span>3교대 근무 편성 결과를 보는 화면을 더했습니다.</span></li>
+        <li><time datetime="2026-11-22">2026.11.22</time><b>두 사람의 내집마련 지도</b><span>3기 신도시 지도와 전입 확률을 더했습니다.</span></li>
+        <li><time datetime="2026-12-04">2026.12.04</time><b>첫 화면을 전시장으로</b><span>모든 작업물을 한자리에 모으고 테마 세 가지를 들였습니다.</span></li>
+      </ol>
+    </section>
+
+    <!-- 맺음 -->
+    <section class="closing" aria-labelledby="closing-title">
+      <svg class="closing__arch" viewBox="0 0 400 200" aria-hidden="true"></svg>
+      <p class="eyebrow">UNFADE</p>
+      <h2 id="closing-title">결정은 짧고, 근거는 오래 남습니다.</h2>
+      <a class="btn btn--primary" href="#works">처음 작업물로 돌아가기</a>
     </section>
   </main>
-  <footer class="site-footer">unfade · data-informed tools for everyday decisions · hosted on GitHub Pages</footer>
+
+  <footer class="site-footer"><span>unfade</span><span>일상의 결정을 위한 데이터 도구 · GitHub Pages에서 운영합니다</span></footer>
 </body>
 </html>
