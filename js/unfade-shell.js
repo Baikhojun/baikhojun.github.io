@@ -4,9 +4,9 @@
   const tool = location.pathname.split('/').filter(Boolean)[0];
   const themedTools = new Set(['house', 'cukoo', 'tv', 'lk1800']);
   const links = [
-    ['홈', ''], ['신혼 내집 가이드', 'house/'], ['두 사람의 내집 지도', 'house-class/'], ['쿠쿠 해독기', 'cukoo/'],
+    ['홈', ''], ['신혼 내집 가이드', 'house/'], ['쿠쿠 해독기', 'cukoo/'],
     ['TV 해독기', 'tv/'], ['매트리스 비교', 'lk1800/'], ['여성 러닝화 비교', 'running/'], ['브리타 정수기 비교', 'brita/'],
-    ['AI 트렌드 브리핑', 'ai-trend/'], ['Polo 보관함', 'polo/'],
+    ['AI 트렌드 브리핑', 'ai-trend/'],
   ];
   const nav = links.map(([label, path]) => `<a href="${root}${path}">${label}</a>`).join('');
   let chrome = document.getElementById('unfade-site-chrome');

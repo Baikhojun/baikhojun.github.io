@@ -254,6 +254,26 @@ a { color: inherit; }
 :root[data-theme="arch"] .card:nth-child(4n+2).card--private .card__foot em { color: #7a0a1c; }
 :root[data-theme="arch"] .card:nth-child(4n+3).card--private .card__foot em { color: #f4afbb; }
 
+/* ── 잠긴 보관실 ───────────────────────────── */
+.vault { margin-top: 64px; }
+.vault__lock { padding: 48px 40px; background: var(--surface); border-radius: var(--radius-card); border: 1px solid var(--line); }
+.vault__lock h2 { margin: 14px 0 0; font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(28px, 3.6vw, 44px); line-height: 1.15; letter-spacing: var(--display-track); }
+.vault__lead { max-width: 36em; margin: 14px 0 0; color: var(--muted); }
+.vault__form { margin-top: 26px; max-width: 460px; }
+.vault__label { display: block; margin-bottom: 8px; color: var(--muted); font-size: 13px; font-weight: 600; }
+.vault__row { display: flex; gap: 10px; }
+.vault__row input { flex: 1; min-width: 0; min-height: 48px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: var(--radius-btn); background: var(--bg); color: var(--ink); font-size: 17px; }
+.vault__row input:focus { outline: 3px solid var(--focus); outline-offset: 1px; }
+.vault__msg { min-height: 22px; margin: 10px 0 0; color: var(--muted); font-size: 14px; }
+.vault__list { margin-top: 18px; }
+:root[data-theme="classic"] .vault__lock { background-image: linear-gradient(90deg, #17334b 0 4px, transparent 4px); }
+:root[data-theme="mist"] .vault__lock { border-radius: 34px; background: rgb(28 38 33 / 34%); backdrop-filter: var(--card-blur); }
+:root[data-theme="mist"] .vault__row input { background: rgb(255 255 255 / 10%); border-color: rgb(255 255 255 / 35%); border-radius: 999px; }
+:root[data-theme="arch"] .vault__lock { border-radius: 0; background: #1b1e21; color: #f4eadb; border: 0; }
+:root[data-theme="arch"] .vault__lock :is(.eyebrow, .vault__lead, .vault__label, .vault__msg) { color: #c9bfb9; }
+:root[data-theme="arch"] .vault__row input { background: #f4eadb; color: #1b1e21; border-color: #f4eadb; border-radius: 999px; }
+@media (max-width: 800px) { .vault { margin-top: 48px; } .vault__lock { padding: 32px 22px; } .vault__row { flex-direction: column; } }
+
 /* ── 걸어온 기록 ───────────────────────────── */
 .tl { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
 .tl li { display: grid; grid-template-columns: 140px 1fr 1.3fr; gap: 20px; align-items: baseline; padding: 18px 4px; border-bottom: 1px solid var(--line); }

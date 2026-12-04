@@ -30,7 +30,7 @@
     <div class="menu-scrim" aria-hidden="true"></div>
     <aside class="side-menu" aria-label="프로젝트 메뉴">
       <div class="side-menu__top"><a class="wordmark" href="/">unfade</a><button class="side-menu__close" type="button" aria-label="메뉴 닫기">×</button></div>
-      <nav><a href="/">홈</a><a href="/house/">신혼 내집 가이드</a><a href="/house-class/">두 사람의 내집 지도</a><a href="/cukoo/">쿠쿠 해독기</a><a href="/tv/">TV 해독기</a><a href="/lk1800/">매트리스 비교</a><a href="/running/">여성 러닝화 비교</a><a href="/brita/">브리타 정수기 비교</a><a href="/ai-trend/">AI 트렌드 브리핑</a><a href="/polo/">Polo 보관함</a></nav>
+      <nav><a href="/">홈</a><a href="/house/">신혼 내집 가이드</a><a href="/cukoo/">쿠쿠 해독기</a><a href="/tv/">TV 해독기</a><a href="/lk1800/">매트리스 비교</a><a href="/running/">여성 러닝화 비교</a><a href="/brita/">브리타 정수기 비교</a><a href="/ai-trend/">AI 트렌드 브리핑</a></nav>
     </aside>
   </div>
 
@@ -45,7 +45,7 @@
         <p class="hero__lead">집을 고르는 일부터 밥솥 하나를 들이는 일까지. 결정의 순간마다 필요한 비교와 근거를 한 화면에 정갈하게 담아 왔습니다. 지금까지의 작업을 이곳에 모두 펼쳐 둡니다.</p>
         <div class="hero__actions">
           <a class="btn btn--primary" href="#works">작업물 둘러보기</a>
-          <a class="btn btn--ghost" href="#timeline">걸어온 기록</a>
+          <a class="btn btn--ghost" href="#vault">잠긴 보관실</a>
         </div>
 
         <div class="theme-lab" role="group" aria-labelledby="theme-lab-title">
@@ -75,9 +75,9 @@
 
     <!-- 요약 수치 -->
     <section class="figures" aria-label="한눈에 보기">
-      <div><b data-count="works">12</b><span>모아 둔 작업물</span></div>
-      <div><b data-count="public">8</b><span>누구나 여는 도구</span></div>
-      <div><b data-count="private">4</b><span>열쇠가 필요한 공간</span></div>
+      <div><b>7</b><span>누구나 여는 도구</span></div>
+      <div><b>4</b><span>살펴본 생활 분야</span></div>
+      <div><b>1</b><span>잠긴 보관실</span></div>
       <div><b>2026.06</b><span>첫 기록</span></div>
     </section>
 
@@ -86,15 +86,14 @@
       <div class="section-head">
         <p class="eyebrow">SANDBOX · 작업물 전시</p>
         <h2 id="works-title">고르고, 견주고, 남겨 둔 것들.</h2>
-        <p class="section-head__lead">분류를 눌러 원하는 갈래만 모아 보실 수 있습니다. 자물쇠가 붙은 공간은 따로 받으신 열쇠로 들어갑니다.</p>
+        <p class="section-head__lead">분류를 눌러 원하는 갈래만 모아 보실 수 있습니다.</p>
       </div>
 
       <div class="filters" role="group" aria-label="분류">
-        <button type="button" data-filter="all" aria-pressed="true">전체 <small>12</small></button>
-        <button type="button" data-filter="home" aria-pressed="false">주거 <small>2</small></button>
+        <button type="button" data-filter="all" aria-pressed="true">전체 <small>7</small></button>
+        <button type="button" data-filter="home" aria-pressed="false">주거 <small>1</small></button>
         <button type="button" data-filter="living" aria-pressed="false">살림·쇼핑 <small>5</small></button>
         <button type="button" data-filter="info" aria-pressed="false">정보 <small>1</small></button>
-        <button type="button" data-filter="private" aria-pressed="false">개인 공간 <small>4</small></button>
       </div>
 
       <ol class="cards">
@@ -104,73 +103,61 @@
           <p>서울·경기에서 첫 집에 이르는 길을 조건과 순서로 엮었습니다. 지금 선 자리에서 내디딜 다음 한 걸음을 고릅니다.</p>
           <span class="card__foot"><em>안내서 · PC·모바일</em><span class="card__go">열기 →</span></span>
         </a></li>
-        <li class="card" data-cat="home"><a href="house-class/">
-          <span class="card__no">02</span><span class="card__cat">주거</span>
-          <h3>두 사람의 내집마련 지도</h3>
-          <p>3기 신도시의 거주 요건과 청약 자격, 공고 시점의 확률, 자금 계획까지 한 흐름으로 읽어 내는 맞춤 강의입니다.</p>
-          <span class="card__foot"><em>맞춤 강의 · 지도</em><span class="card__go">열기 →</span></span>
-        </a></li>
         <li class="card" data-cat="living"><a href="cukoo/">
-          <span class="card__no">03</span><span class="card__cat">살림·쇼핑</span>
+          <span class="card__no">02</span><span class="card__cat">살림·쇼핑</span>
           <h3>쿠쿠 모델코드 해독기</h3>
           <p>모델명 한 줄에 담긴 사양을 풀어내고, 제시된 가격이 합당한지 기준가와 대안으로 차분히 가늠합니다.</p>
           <span class="card__foot"><em>해독기 · PC·모바일</em><span class="card__go">열기 →</span></span>
         </a></li>
         <li class="card" data-cat="living"><a href="tv/">
-          <span class="card__no">04</span><span class="card__cat">살림·쇼핑</span>
+          <span class="card__no">03</span><span class="card__cat">살림·쇼핑</span>
           <h3>대형 TV 해독기</h3>
           <p>대형 TV의 모델코드를 읽어 패널과 세대를 가려내고, 가격 조건을 나란히 놓아 선택의 근거를 세웁니다.</p>
           <span class="card__foot"><em>해독기 · PC·모바일</em><span class="card__go">열기 →</span></span>
         </a></li>
         <li class="card" data-cat="living"><a href="lk1800/">
-          <span class="card__no">05</span><span class="card__cat">살림·쇼핑</span>
+          <span class="card__no">04</span><span class="card__cat">살림·쇼핑</span>
           <h3>LK1800 매트리스 비교</h3>
           <p>브랜드리스와 베스트슬립, 두 매트리스의 사양과 가격을 한 장 위에 정갈하게 올려 두었습니다.</p>
           <span class="card__foot"><em>비교표</em><span class="card__go">열기 →</span></span>
         </a></li>
         <li class="card" data-cat="living"><a href="running/">
-          <span class="card__no">06</span><span class="card__cat">살림·쇼핑</span>
+          <span class="card__no">05</span><span class="card__cat">살림·쇼핑</span>
           <h3>여성 초보 러닝화 비교</h3>
           <p>처음 3km를 함께할 한 켤레를 위해, 내 사이즈의 가격과 전문 리뷰 점수, 실물 사진을 나란히 보여 드립니다.</p>
           <span class="card__foot"><em>비교표 · 사진</em><span class="card__go">열기 →</span></span>
         </a></li>
         <li class="card" data-cat="living"><a href="brita/">
-          <span class="card__no">07</span><span class="card__cat">살림·쇼핑</span>
+          <span class="card__no">06</span><span class="card__cat">살림·쇼핑</span>
           <h3>브리타 정수기 비교</h3>
           <p>한국 수돗물을 기준으로 본체 7종과 필터 2종을 견주고, 수질 관점의 42개 항목 검토를 곁들였습니다.</p>
           <span class="card__foot"><em>비교표 · PC·모바일</em><span class="card__go">열기 →</span></span>
         </a></li>
         <li class="card" data-cat="info"><a href="ai-trend/">
-          <span class="card__no">08</span><span class="card__cat">정보</span>
+          <span class="card__no">07</span><span class="card__cat">정보</span>
           <h3>AI 트렌드 브리핑</h3>
           <p>AI가 낯선 분을 위해 세계의 새 기술 소식과 토목설계 특집을 호(號)마다 엮어 둔 읽을거리 서고입니다.</p>
           <span class="card__foot"><em>정기 브리핑 · 아카이브</em><span class="card__go">열기 →</span></span>
         </a></li>
-        <li class="card card--private" data-cat="private"><a href="polo/">
-          <span class="card__no">09</span><span class="card__cat">개인 공간</span>
-          <h3>Polo 보관함</h3>
-          <p>남성 상의의 가격과 L 사이즈 재고, 매일의 확인 기록을 한곳에 모아 둔 개인 보관함입니다.</p>
-          <span class="card__foot"><em>🔒 비밀번호</em><span class="card__go">들어가기 →</span></span>
-        </a></li>
-        <li class="card card--private" data-cat="private"><a href="plan/">
-          <span class="card__no">10</span><span class="card__cat">개인 공간</span>
-          <h3>우리 부부 일정표</h3>
-          <p>두 사람의 교대 근무와 약속을 한 달력에 겹쳐 보며, 계절마다 옷을 갈아입는 일정표입니다.</p>
-          <span class="card__foot"><em>🔒 비밀번호</em><span class="card__go">들어가기 →</span></span>
-        </a></li>
-        <li class="card card--private" data-cat="private"><a href="duty/">
-          <span class="card__no">11</span><span class="card__cat">개인 공간</span>
-          <h3>근무표</h3>
-          <p>3교대 부서의 한 달 근무를 편성하고, 구성원 각자가 자기 순서를 확인하는 화면입니다.</p>
-          <span class="card__foot"><em>🔒 사번 확인</em><span class="card__go">들어가기 →</span></span>
-        </a></li>
-        <li class="card card--private" data-cat="private"><a href="survey/">
-          <span class="card__no">12</span><span class="card__cat">개인 공간</span>
-          <h3>설문 답변 도우미</h3>
-          <p>초대받은 분만 들어와 휴대폰으로 답을 고르고 다듬어 남기는, 조용한 설문 공간입니다.</p>
-          <span class="card__foot"><em>🔒 초대 링크</em><span class="card__go">들어가기 →</span></span>
-        </a></li>
       </ol>
+    </section>
+
+    <!-- 잠긴 보관실: 목록은 암호문(vault.bin)에만 있고, 암호를 넣어야 이 기기에서 풀린다 -->
+    <section class="vault" id="vault" aria-labelledby="vault-title">
+      <div class="vault__lock">
+        <p class="eyebrow">PASSWORD SANDBOX · 잠긴 보관실</p>
+        <h2 id="vault-title">주인만 여는 방.</h2>
+        <p class="vault__lead">이 방의 목록은 암호로 잠겨 있어, 암호를 아는 분의 기기에서만 풀립니다. 암호와 내용은 서버로 전송되지 않습니다.</p>
+        <form class="vault__form" id="vault-form" autocomplete="off">
+          <label for="vault-pw" class="vault__label">암호</label>
+          <div class="vault__row">
+            <input id="vault-pw" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+            <button class="btn btn--primary" id="vault-go" type="submit">열기</button>
+          </div>
+          <p class="vault__msg" id="vault-msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+      <ol class="cards vault__list" id="vault-list" hidden></ol>
     </section>
 
     <!-- 걸어온 기록 -->
@@ -180,21 +167,15 @@
         <h2 id="timeline-title">한 걸음씩 쌓아 온 시간.</h2>
       </div>
       <ol class="tl">
-        <li><time datetime="2026-06-22">2026.06.22</time><b>업무 일정표에서 시작</b><span>달력 한 장으로 첫 기록을 남겼습니다.</span></li>
         <li><time datetime="2026-08-05">2026.08.05</time><b>LK1800 매트리스 비교</b><span>두 제품의 사양과 가격을 한 장에 정리했습니다.</span></li>
-        <li><time datetime="2026-08-26">2026.08.26</time><b>unfade.is-a.dev 주소 연결</b><span>쿠쿠 해독기와 일정표가 지금의 주소로 옮겨 왔습니다.</span></li>
+        <li><time datetime="2026-08-26">2026.08.26</time><b>unfade.is-a.dev 주소 연결</b><span>쿠쿠 해독기가 지금의 주소로 옮겨 왔습니다.</span></li>
         <li><time datetime="2026-09-16">2026.09.16</time><b>대형 TV 해독기 공개</b><span>쿠쿠 해독기 자료를 함께 새로 고쳤습니다.</span></li>
         <li><time datetime="2026-10-12">2026.10.12</time><b>신혼부부 내집마련의 정석</b><span>도메인 전체에 unfade 아이콘을 입혔습니다.</span></li>
         <li><time datetime="2026-10-14">2026.10.14</time><b>AI 트렌드 브리핑 제1호</b><span>사이트 전체의 화면과 문장을 다섯 차례 다듬었습니다.</span></li>
         <li><time datetime="2026-10-20">2026.10.20</time><b>여성 초보 러닝화 비교</b><span>휴대폰에서 먼저 편하도록 꾸몄습니다.</span></li>
-        <li><time datetime="2026-10-22">2026.10.22</time><b>우리 부부 일정표</b><span>교대 근무와 계절 테마를 담았습니다.</span></li>
-        <li><time datetime="2026-10-23">2026.10.23</time><b>Polo 보관함 연결</b><span>매일 아침 가격과 재고를 확인합니다.</span></li>
         <li><time datetime="2026-10-26">2026.10.26</time><b>브리타 정수기 비교</b><span>수질 관점 42개 항목 검토를 곁들였습니다.</span></li>
         <li><time datetime="2026-10-27">2026.10.27</time><b>내집마련의 정석, 앱 화면으로</b><span>한 번에 한 장씩 넘겨 보는 방식으로 바꾸었습니다.</span></li>
-        <li><time datetime="2026-11-17">2026.11.17</time><b>설문 답변 도우미</b><span>초대 링크로만 열리는 설문을 열었습니다.</span></li>
-        <li><time datetime="2026-11-18">2026.11.18</time><b>근무표</b><span>3교대 근무 편성 결과를 보는 화면을 더했습니다.</span></li>
-        <li><time datetime="2026-11-22">2026.11.22</time><b>두 사람의 내집마련 지도</b><span>3기 신도시 지도와 전입 확률을 더했습니다.</span></li>
-        <li><time datetime="2026-12-04">2026.12.04</time><b>첫 화면을 전시장으로</b><span>모든 작업물을 한자리에 모으고 테마 세 가지를 들였습니다.</span></li>
+        <li><time datetime="2026-12-04">2026.12.04</time><b>첫 화면을 전시장으로</b><span>공개 작업물을 한자리에 모으고, 테마 세 가지와 잠긴 보관실을 들였습니다.</span></li>
       </ol>
     </section>
 
